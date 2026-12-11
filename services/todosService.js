@@ -1,4 +1,5 @@
 import { v4 as uuidv4 } from 'uuid'
+import { formatDate } from './dateService.js'
 
 export function verifyState(state) {
     if (state !== "doing" && state !== "done") {
@@ -14,7 +15,7 @@ export function createNewTodo(title, description=null, state, dueDate=null) {
         title: title,
         description: description,
         state: newstate,
-        dueDate: dueDate
+        dueDate: formatDate(dueDate)
     }
     return newtodo
 }

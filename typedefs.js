@@ -32,11 +32,11 @@ export const typeDefs = `
         "The title of the Todo item"
         title: String!
         "Description of the Todo item (optional)"
-        description: String!
+        description: String
         "Current state of the Todo item"
         state: State!
         "Due date of the Todo item (optional)"
-        dueDate: String!
+        dueDate: String
         "Time when the Todo item was created"
         createdAt: String!
         "Time when the Todo item was last updated"
@@ -62,12 +62,12 @@ export const typeDefs = `
         getTodosByState(state: State!): [Todoitem!]!
         """
         Retrieve a specific Todo item by their ID.
-        Returns a Todo item.
+        Returns a Todo item if found.
 
         Arguments:
         - 'id': the unique identifier of the Todo item.
         """
-        getTodoById(id: ID!): Todoitem!
+        getTodoById(id: ID!): Todoitem
     }
 
     """
@@ -117,7 +117,7 @@ export const typeDefs = `
         Arguments:
         - 'id': unique identifier for the Todo item
         """
-        deleteTodo(id: ID!): String!
+        deleteTodo(id: ID!): Boolean!
     }
 
 `
