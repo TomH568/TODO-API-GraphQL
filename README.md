@@ -19,7 +19,7 @@ POST /
         - Returns Todo item with provided id.
     - <b>getTodosByState(state: State!)</b>
         - Returns a list of all Todos in database that has the provided state.
-- <b>Mutations:
+- <b>Mutations:</b>
     - <b>login(username: String!, password: String!)</b>
         - Login using username and password. Returns username, access token and time that the access token is valid.
     - <b>addTodo(title: String!, description: String, state: State, dueDate: String)</b>
