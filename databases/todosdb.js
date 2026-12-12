@@ -74,7 +74,7 @@ export const addTodo = async (newTodo) => {
         }
         await conn.commit()
 
-        return newTodoData // getTodoById(newTodoData.id)
+        return await getTodoById(newTodoData.id)
     } catch (error) {
         console.log('Database error:', error)
         throw error
@@ -87,7 +87,7 @@ export const updateTodo = async (updatedTodo) => {
     let conn
 
     try {
-        if (await getTodoById(id)) { // check first if Todo exist with id
+        if (await getTodoById(updatedTodo.id)) { // check first if Todo exist with id
             conn = await pool.getConnection()
             
             const newTodoData = {
@@ -108,7 +108,7 @@ export const updateTodo = async (updatedTodo) => {
             }
             await conn.commit()
 
-            return newTodoData // getTodoById(newTodoData.id)
+            return await getTodoById(newTodoData.id)
         } else {
             return null
         }
