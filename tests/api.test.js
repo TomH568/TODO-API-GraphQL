@@ -144,6 +144,36 @@ describe('GraphQL API', () => {
         assert.ok(data[0].updatedAt !== undefined)
     })
 
+    it('GetAllTodosCSV should return Todo items in text/csv', async () => {
+        const response = await request(API_URL)
+            .post('/')
+            .set('Authorization', accessToken)
+            .send({
+                query: `
+                    query GetAllTodosCSV {
+                        getAllTodosCSV {
+                        }
+                    }
+                `
+            })
+            .expect(200)
+        
+        const data = response.body.data.getAllTodosCSV
+
+        assert.ok(typeof data === "string")
+        assert.ok(data.length > 0)
+        
+        const dataarray = data.split(",")
+
+        assert.deepStrictEqual(dataarray[0], "id")
+        assert.deepStrictEqual(dataarray[1], "title")
+        assert.deepStrictEqual(dataarray[2], "description")
+        assert.deepStrictEqual(dataarray[3], "state")
+        assert.deepStrictEqual(dataarray[4], "dueDate")
+        assert.deepStrictEqual(dataarray[5], "createdAt")
+        assert.deepStrictEqual(dataarray[6], "updatedAt")
+    })
+
     it('GetTodosByState should return a list of all Todo items with the selected state', async () => {
         const response = await request(API_URL)
             .post('/')

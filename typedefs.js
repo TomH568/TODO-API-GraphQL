@@ -53,6 +53,11 @@ export const typeDefs = `
         """ 
         getAllTodos: [Todoitem!]!
         """
+        Retrieve all Todo items from the database in CSV format.
+        Returns csv.
+        """
+        getAllTodosCSV: String!
+        """
         Retrieve all Todo items with the selected state.
         Returns a list of Todo items.
 

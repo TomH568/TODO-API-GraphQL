@@ -1,6 +1,6 @@
 const requests = new Map()
 const WINDOW_MS = 1*60*1000
-const MAX_REQUEST = 10
+const MAX_REQUEST = 15
 
 export const rateLimiter = (req) => {
     const ip = req.headers['x-forwarded-for']?.split(',')[0].trim()

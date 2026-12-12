@@ -9,6 +9,12 @@ export const resolvers = {
             }
             return getAllTodos()
         },
+        getAllTodosCSV: (parent, args, context) => {
+            if(!context.user) {
+                throw new Error('Not authenticated')
+            }
+            return getAllTodos("text/csv")
+        },
         getTodoById: (_, args, context) => {
             if(!context.user) {
                 throw new Error('Not authenticated')

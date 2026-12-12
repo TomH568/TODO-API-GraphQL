@@ -1,7 +1,7 @@
 import {pool} from './mariadb.js'
-import { createNewTodo } from '../services/todosService.js'
+import { createNewTodo, toCsv } from '../services/todosService.js'
 
-export const getAllTodos = async () => {
+export const getAllTodos = async (format=null) => {
     let conn
 
     try {
@@ -10,6 +10,10 @@ export const getAllTodos = async () => {
         const rows = await conn.query(
             'SELECT * FROM todoitems',
         )
+        if (format == "text/csv") {
+            return rows.length > 0 ? toCsv(rows) : null
+        }
+        
         return rows.length > 0 ? rows : null
     } catch (error) {
         console.error('Database error:', error)

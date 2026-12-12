@@ -3,12 +3,12 @@ import { formatDate } from './dateService.js'
 
 export function verifyState(state) {
     if (state !== "doing" && state !== "done") {
-        state = "todo"
+        return "todo"
     }
     return state
 }
 
-export function createNewTodo(title, description=null, state, dueDate=null) {
+export function createNewTodo(title, description=null, state="todo", dueDate=null) {
     const newstate = verifyState(state)
     let newtodo = {
         id: uuidv4(),
@@ -25,10 +25,11 @@ export function toCsv( todos ) {
         [
             "id",
             "title",
+            "description",
             "state",
             "dueDate",
             "createdAt",
-            "modifiedAt"
+            "updatedAt"
         ],
         ...todos.map( item => [
             item.id,
@@ -37,7 +38,7 @@ export function toCsv( todos ) {
             item.state,
             item.dueDate,
             item.createdAt,
-            item.modifiedAt
+            item.updatedAt
         ])
     ].map(e => e.join(",")).join("\n")
 }
