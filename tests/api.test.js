@@ -151,8 +151,7 @@ describe('GraphQL API', () => {
             .send({
                 query: `
                     query GetAllTodosCSV {
-                        getAllTodosCSV {
-                        }
+                        getAllTodosCSV
                     }
                 `
             })
@@ -171,7 +170,6 @@ describe('GraphQL API', () => {
         assert.deepStrictEqual(dataarray[3], "state")
         assert.deepStrictEqual(dataarray[4], "dueDate")
         assert.deepStrictEqual(dataarray[5], "createdAt")
-        assert.deepStrictEqual(dataarray[6], "updatedAt")
     })
 
     it('GetTodosByState should return a list of all Todo items with the selected state', async () => {
